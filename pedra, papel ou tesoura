@@ -1,0 +1,105 @@
+import random
+import os
+import time
+
+# Area dos modelos importados
+
+# Area das variáveis
+partidas = 0
+partidas_ganhas = 0
+partidas_perdidas = 0
+
+opcoes = ("pedra", "papel", "tesoura")
+
+print("Bem vindo(a) ao jogo de pedra,papel e tesoura!!")
+time.sleep(1)
+
+print("se divirta :)")
+time.sleep(1.55)
+
+os.system('cls' if os.name == 'nt' else 'clear')
+
+print("Vamos começar")
+
+
+# def da partida
+def novapartida():
+    escholha = input("Escholha pedra,papel ou tesoura: ").lower()
+
+    while escholha not in opcoes:
+        print("Escholha uma opção valida")
+        escholha = input("Escholha pedra,papel ou tesoura: ").lower()
+
+    escholha_da_maquina = random.choice(opcoes)
+
+    return escholha, escholha_da_maquina
+
+
+while True:
+
+    escholha, escholha_da_maquina = novapartida()
+
+    if escholha == "pedra" and escholha_da_maquina == "papel":
+        print("Vc perdeu")
+
+        partidas += 1
+        partidas_perdidas += 1
+
+    elif escholha == "pedra" and escholha_da_maquina == "tesoura":
+        print("Vc ganhou")
+
+        partidas += 1
+        partidas_ganhas += 1
+
+    elif escholha == "pedra" and escholha_da_maquina == "pedra":
+        print("Empate")
+
+        partidas += 1
+
+    elif escholha == "papel" and escholha_da_maquina == "pedra":
+        print("Vc ganhou")
+
+        partidas += 1
+        partidas_ganhas += 1
+
+    elif escholha == "papel" and escholha_da_maquina == "tesoura":
+        print("Vc perdeu")
+
+        partidas += 1
+        partidas_perdidas += 1
+
+    elif escholha == "papel" and escholha_da_maquina == "papel":
+        print("Empate")
+
+        partidas += 1
+
+    elif escholha == "tesoura" and escholha_da_maquina == "papel":
+        print("Vc ganhou")
+
+        partidas += 1
+        partidas_ganhas += 1
+
+    elif escholha == "tesoura" and escholha_da_maquina == "pedra":
+        print("Vc perdeu")
+
+        partidas += 1
+        partidas_perdidas += 1
+
+    elif escholha == "tesoura" and escholha_da_maquina == "tesoura":
+        print("Empate")
+
+        partidas += 1
+
+    print(f"\nMáquina escolheu: {escholha_da_maquina}")
+    print(f"Partidas totais: {partidas}")
+    print(f"Partidas ganhas: {partidas_ganhas}")
+    print(f"Partidas perdidas: {partidas_perdidas}")
+
+    continuar = input("\nQuer jogar de novo? (s/n): ").lower()
+
+    if continuar != "s":
+        print("Obrigado por jogar :)")
+        break
+
+    time.sleep(1.40)
+    os.system('cls' if os.name == 'nt' else 'clear')
